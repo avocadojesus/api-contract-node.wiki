@@ -7,3 +7,5 @@ To implement such a solution, there are several repos providing sensible impleme
 However, if you are on a frontend team writing in react or vuejs, Api Conract provides a repo which sidechains to your feature spec runs, providing a dummy REST API server at a port of your choosing which will listen at the same endpoints exposed in the `api-contract.json` file at the root of your frontend repo, and will serve dummy payloads in the exact shape expressed by the json file.
 
 This allows the front-end team to spike on an agreed feature as though the backend team had already built the endpoint to spec, and ensures that once the backend team and frontend team do a coordinated deployment (after building their features using our provided test helpers to validate the shape of their own endpoints), the apps should gel together perfectly without any headaches or deployment nightmares.
+
+For a complete list of supported repos, see our [Repos](https://github.com/avocadojesus/api-contract-node/wiki/Repos) page.
