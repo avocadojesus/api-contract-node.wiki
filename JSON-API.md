@@ -1,6 +1,6 @@
 To integrate, add an `api-contract.json` file to the root of your project. One needs to expose all of their endpoints to a json file, carefully articulating the intended types for each param expected in the response payload, like so:
 
-#### Basic example
+**Basic example**
 
 ```json
 {
@@ -16,7 +16,7 @@ To integrate, add an `api-contract.json` file to the root of your project. One n
 }
 ```
 
-#### Nesting Example
+**Nesting Example**
 
 The api supports infinite nested structures, allowing you to express payloads like:
 
@@ -38,11 +38,11 @@ The api supports infinite nested structures, allowing you to express payloads li
 }
 ```
 
-#### Datatypes
+## Datatypes
 
 All datatypes supported natively by JSON are supported here, with the addition of the `date` and `datetime` datatypes, which have an expressive api for determining which format to use to validate/generate them.
 
-##### Primary datatypes
+### Primary datatypes
 
 * `string`
 * `number`
@@ -68,9 +68,10 @@ These datatypes can be seen below in their most basic format:
 }
 ```
 
+### Array values
+
 All Primary types can additionally represent arrays, like so:
 
-#### Using array values
 ```json
 {
   "GET:/api/v1/users/:id": {
@@ -87,7 +88,10 @@ All Primary types can additionally represent arrays, like so:
 }
 ```
 
-They can additionally take on extended parameters (called `decorators` in the codebase), which allow them to narrow down in format, like so:
+### Decorators
+
+
+Most primary datatypes can additionally take on extended parameters (called `decorators` in the codebase), which allow them to narrow down in format, like so:
 
 ```json
 {
@@ -131,7 +135,7 @@ The full list of decorators supported (varying by type) can be found below:
 * `datetime:stamp_nano`: generates **StampNano**-formatted datetimes (i.e. `Aug 20 07:47:27.520037000`)
 * `datetime:unix`: generates **Unix**-formatted datetimes (i.e. `Sat Aug 20 07:06:22 PDT 2022`)
 
-## Custom datatypes
+### Custom datatypes
 
 In addition to the standard datatypes, Api Contract allows for custom datatypes to be defined and used throughout your `api-contract.json` file. To make use of this feature, add a `config` block to your json file, nesting a `serializers` object within. All serializer definitions will go here, and will use `PascalCase` to distinguish from primary datatypes, like so:
 
