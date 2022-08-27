@@ -135,6 +135,21 @@ The full list of decorators supported (varying by type) can be found below:
 * `datetime:stamp_nano`: generates **StampNano**-formatted datetimes (i.e. `Aug 20 07:47:27.520037000`)
 * `datetime:unix`: generates **Unix**-formatted datetimes (i.e. `Sat Aug 20 07:06:22 PDT 2022`)
 
+### Optional decorator
+
+In addition to the above-mentioned decorators, all primary datatypes also support an optional flag, which can be passed like so:
+
+```json
+{
+  "GET:/api/v1/users/:id": {
+    "payload_shape": {
+      "likes_cats": "bool:optional",
+      "email": "string:email:optional"
+    }
+  }
+}
+```
+
 ### Custom datatypes
 
 In addition to the standard datatypes, Api Contract allows for custom datatypes to be defined and used throughout your `api-contract.json` file. To make use of this feature, add a `config` block to your json file, nesting a `serializers` object within. All serializer definitions will go here, and will use `PascalCase` to distinguish from primary datatypes, like so:
