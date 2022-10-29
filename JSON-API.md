@@ -11,7 +11,8 @@ To integrate, add an `api-contract.json` file to the root of your project. One n
         "email": "string",
         "created_at": "datetime"
       }
-    }
+    },
+    "status": "201"
   }
 }
 ```
