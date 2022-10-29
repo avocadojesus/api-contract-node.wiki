@@ -153,6 +153,20 @@ In addition to the above-mentioned decorators, all primary datatypes also suppor
 
 When optional is passed, nil values are permitted for those fields, but if they are present they will otherwise be evaluated according to their datatype.
 
+### Count decorator
+
+The count decorator is read on array types only, and is used to determine how many results to send back to the frontend.
+
+```json
+{
+  "GET:/api/v1/users/:id": {
+    "payload_shape": {
+      "shoes": "string:count{100}[]",
+    }
+  }
+}
+```
+
 ### Custom datatypes
 
 In addition to the standard datatypes, Api Contract allows for custom datatypes to be defined and used throughout your `api-contract.json` file. To make use of this feature, add a `config` block to your json file, nesting a `serializers` object within. All serializer definitions will go here, and will use `PascalCase` to distinguish from primary datatypes, like so:
